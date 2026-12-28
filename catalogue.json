@@ -1,0 +1,57 @@
+{
+  "Look-Up-First": {
+    "order": 1,
+    "title": {
+      "en": "Look up first",
+      "zh": "先仰望"
+    },
+    "about": {
+      "en": "A lesson: what the compass means, how to practise it each day, and how to live it with one another.",
+      "zh": "一课学会：罗盘的含义，每天怎样操练，怎样彼此相处。"
+    }
+  },
+  "My-Compass": {
+    "order": 2,
+    "title": {
+      "en": "My compass",
+      "zh": "我的罗盘"
+    },
+    "about": {
+      "en": "A quiet reminder before the day begins.",
+      "zh": "每天开始之前，给自己的一个提醒。"
+    }
+  },
+  "Apply-the-Cross": {
+    "order": 3,
+    "title": {
+      "en": "Apply the cross",
+      "zh": "经历十字架"
+    },
+    "about": {
+      "en": "A short morning prayer: not I, but Christ.",
+      "zh": "简短的晨祷：不再是我，乃是基督。"
+    }
+  },
+  "Breathe-and-Call": {
+    "order": 4,
+    "title": {
+      "en": "Breathe and call",
+      "zh": "呼吸，呼求"
+    },
+    "about": {
+      "en": "Ten slow breaths, calling on the name of the Lord.",
+      "zh": "十次缓慢的呼吸，呼求主的名。"
+    }
+  },
+  "Kept-by-God": {
+    "order": 5,
+    "title": {
+      "en": "Kept by God",
+      "zh": "神的保守"
+    },
+    "about": {
+      "en": "God's keeping, and our part: keep yourself, stay watchful, resist, and leave what tempts.",
+      "zh": "神的保守，也有我们的一份：保守自己，儆醒，抵挡，离开引诱。"
+    }
+  }
+}
