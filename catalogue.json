@@ -53,5 +53,82 @@
       "en": "God's keeping, and our part: keep yourself, stay watchful, resist, and leave what tempts.",
       "zh": "神的保守，也有我们的一份：保守自己，儆醒，抵挡，离开引诱。"
     }
+  },
+  "Noah-Daniel-Job": {
+    "order": 6,
+    "title": {
+      "en": "Noah, Daniel and Job",
+      "zh": "挪亚、但以理、约伯"
+    },
+    "about": {
+      "en": "Three men, one picture: the Father, the Son and the Spirit giving Himself to us.",
+      "zh": "三个人，一幅图画：父、子、灵将祂自己分赐给我们。"
+    }
+  },
+  "House-of-God": {
+    "order": 7,
+    "title": {
+      "en": "The house of the living God",
+      "zh": "活神的家"
+    },
+    "about": {
+      "en": "The church as the house of the living God, the pillar and base of the truth (1 Timothy 3:15).",
+      "zh": "召会是活神的家，真理的柱石和根基（提前三15）。"
+    }
+  },
+  "Hatikva": {
+    "order": 8,
+    "title": {
+      "en": "Song: The Hope",
+      "zh": "诗歌：希望"
+    },
+    "about": {
+      "en": "The hope of the children of God, sung to the tune of Hatikvah. Sung in Chinese.",
+      "zh": "神儿女的希望，用 Hatikvah 的曲调唱出。"
+    }
+  },
+  "Clay-Vessel": {
+    "order": 9,
+    "title": {
+      "en": "Song: Clay vessel, His face shining through",
+      "zh": "诗歌：瓦器映容颜"
+    },
+    "about": {
+      "en": "Noah, Daniel and Job, and the Triune God at work in us. Sung in Chinese.",
+      "zh": "挪亚、但以理、约伯，与三一神在我们里面的工作。"
+    }
+  },
+  "Grace-Throne-Life": {
+    "order": 10,
+    "title": {
+      "en": "Song: Grace, the throne and life",
+      "zh": "诗歌：恩典、宝座与生命"
+    },
+    "about": {
+      "en": "Coming to the throne of grace to receive life. Sung in Chinese.",
+      "zh": "来到施恩的宝座前，得着生命。"
+    }
+  },
+  "Promise-of-Dawn": {
+    "order": 11,
+    "title": {
+      "en": "Song: The promise of dawn",
+      "zh": "诗歌：黎明之约"
+    },
+    "about": {
+      "en": "Watching for the Lord, the bright morning star. Sung in Chinese.",
+      "zh": "儆醒等候主，那明亮的晨星。"
+    }
+  },
+  "Triune-Picture-Song": {
+    "order": 12,
+    "title": {
+      "en": "Song: The picture of the Triune God",
+      "zh": "诗歌：三一神的图画"
+    },
+    "about": {
+      "en": "Noah, Daniel and Job in song, sung in English and in Chinese.",
+      "zh": "用诗歌唱出挪亚、但以理、约伯的图画。"
+    }
   }
 }
