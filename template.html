@@ -50,7 +50,7 @@ footer h2{font-size:23px;margin-bottom:10px}
 footer p{max-width:46em;color:#dbe4f1}
 footer p+p{margin-top:12px}
 .by{display:inline-flex;align-items:center;gap:12px;margin-top:18px;font-weight:600}
-.by img{width:56px;height:56px;border-radius:50%}
+.by{text-align:left}.by small{display:block;font-size:15px;font-weight:400;color:var(--soft)}.by img{flex:none;width:56px;height:56px;border-radius:50%}
 .who{display:grid;grid-template-columns:180px minmax(0,1fr);gap:36px;align-items:start}
 .who img{width:100%;border-radius:10px;display:block}
 #meet{background:var(--hill);padding-block:32px 36px}
@@ -77,7 +77,7 @@ footer p+p{margin-top:12px}
  <div class="in hero">
   <h1 data-t="name"></h1>
   <p data-t="intro"></p>
-  <div class="by"><img src="about/andrew.jpg" alt=""><span data-t="by"></span></div>
+  <div class="by"><img src="about/andrew.jpg" alt=""><span><span data-t="by"></span><small data-t="born"></small></span></div>
  </div>
 </header>
 <section id="meet"><div class="in meet">
@@ -90,7 +90,9 @@ footer p+p{margin-top:12px}
 <footer><div class="in who">
  <img src="about/andrew.jpg" alt="Andrew Soh">
  <div><h2 data-t="discTitle"></h2>
+ <p data-t="about"></p>
  <p data-t="disc"></p>
+ <p data-t="share_ok"></p>
  <p data-t="verses"></p></div>
 </div></footer>
 <script>
@@ -105,7 +107,9 @@ en:{name:'Look up first',intro:'A personal sharing. Watch, download, and pass on
  saving:'Preparing…',failed:'The download did not start. Please try again.',
  meetTitle:'Would you like to know Jesus?',meet:'If you want to believe in Jesus and receive Him, or simply want to find out more, send me a message on WhatsApp. I would also be glad to meet you at the meeting hall.',
  wa:'WhatsApp me: +65 9672 9144',scan:'Or scan to message me',hello:'Hello Andrew, I saw your website and would like to know more about Jesus.',
- by:'Shared by Andrew Soh',discTitle:'A personal sharing by Andrew Soh',
+ by:'Shared by Andrew Soh',born:'Born and raised in Singapore',discTitle:'A personal sharing by Andrew Soh',
+ about:'I was born and grew up in Singapore.',
+ share_ok:'You are welcome to watch, download and pass these on freely. Please keep them unchanged, and do not sell them.',
  disc:'Everything here is my own personal sharing. This is not a church website. It is not connected with, authorised by or endorsed by any church or organisation, and it does not speak for them. Any mistake here is mine alone.',
  verses:'Bible verses: Recovery Version, © Living Stream Ministry, Anaheim, California.'},
 zh:{name:'先仰望',intro:'个人分享。欢迎观看、下载，也欢迎转发给需要的人。',
@@ -114,7 +118,9 @@ zh:{name:'先仰望',intro:'个人分享。欢迎观看、下载，也欢迎转�
  saving:'准备中…',failed:'下载没有开始，请再试一次。',
  meetTitle:'你想认识主耶稣吗？',meet:'你若愿意相信并接受耶稣，或者想多了解一些，欢迎用 WhatsApp 发信息给我。我也很乐意在会所与你见面。',
  wa:'WhatsApp 联系我：+65 9672 9144',scan:'也可以扫码联系我',hello:'Andrew 你好，我看了你的网站，想多认识主耶稣。',
- by:'分享者：Andrew Soh',discTitle:'Andrew Soh 的个人分享',
+ by:'分享者：Andrew Soh',born:'新加坡出生，新加坡长大',discTitle:'Andrew Soh 的个人分享',
+ about:'我在新加坡出生，也在新加坡长大。',
+ share_ok:'欢迎自由观看、下载和转发。请保持内容不变，也请不要出售。',
  disc:'本网站的内容纯属我个人的分享。这不是任何召会的网站，与任何召会或机构没有关联，未经其授权或认可，也不代表其立场。内容若有错误，由我个人负责。',
  verses:'经文引自圣经恢复本（台湾福音书房）。'}};
 const $=s=>document.querySelector(s);
