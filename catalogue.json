@@ -184,8 +184,7 @@
     "about": {
       "en": "Set to an old hymn tune, with piano and organ. Sung in English and in Chinese.",
       "zh": "配上古老的圣诗曲调，钢琴和管风琴伴奏。有中文和英文演唱。"
-    },
-    "new": true
+    }
   },
   "Great-I-Am-Hymn": {
     "order": 18,
@@ -196,8 +195,7 @@
     "about": {
       "en": "Set to an old hymn tune, with piano and organ. Sung in English and in Chinese.",
       "zh": "配上古老的圣诗曲调，钢琴和管风琴伴奏。有中文和英文演唱。"
-    },
-    "new": true
+    }
   },
   "Triune-Picture-Hymn": {
     "order": 19,
@@ -208,6 +206,41 @@
     "about": {
       "en": "Set to an old hymn tune, with piano and organ. Sung in English and in Chinese.",
       "zh": "配上古老的圣诗曲调，钢琴和管风琴伴奏。有中文和英文演唱。"
+    }
+  },
+  "God-of-Abraham": {
+    "order": 9.5,
+    "title": {
+      "en": "The God of Abraham",
+      "zh": "亚伯拉罕的神"
+    },
+    "about": {
+      "en": "The God of glory appeared to Abraham, called Abraham, and was a shield and a reward.",
+      "zh": "荣耀的神向亚伯拉罕显现，呼召亚伯拉罕，作亚伯拉罕的盾牌和赏赐。"
+    },
+    "new": true
+  },
+  "God-of-Abraham-Song": {
+    "order": 16.5,
+    "title": {
+      "en": "Song: The God of Abraham",
+      "zh": "诗歌：亚伯拉罕的神"
+    },
+    "about": {
+      "en": "He called, He shields, He supplies. Sung in English and in Chinese.",
+      "zh": "祂呼召，祂保护，祂供应。有中文和英文演唱。"
+    },
+    "new": true
+  },
+  "God-of-Abraham-Hymn": {
+    "order": 20,
+    "title": {
+      "en": "Hymn: The God of Abraham",
+      "zh": "圣诗：亚伯拉罕的神"
+    },
+    "about": {
+      "en": "Set to an old Hebrew melody, with piano and organ. Sung in English and in Chinese.",
+      "zh": "配上古老的希伯来曲调，钢琴和管风琴伴奏。有中文和英文演唱。"
     },
     "new": true
   }
