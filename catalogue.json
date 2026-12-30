@@ -140,8 +140,7 @@
     "about": {
       "en": "The way to the tree of life is open again, and Christ is worth more than all we have.",
       "zh": "生命树的道路重新开了，基督比我们所有的一切更宝贵。"
-    },
-    "new": true
+    }
   },
   "Great-I-Am": {
     "order": 9,
@@ -152,8 +151,7 @@
     "about": {
       "en": "The God of Abraham, Isaac and Jacob is the great I Am: whatever we need, He is.",
       "zh": "亚伯拉罕、以撒、雅各的神就是那伟大的“我是”：我们需要什么，祂就是什么。"
-    },
-    "new": true
+    }
   },
   "Christ-Treasure-Song": {
     "order": 15,
@@ -164,8 +162,7 @@
     "about": {
       "en": "Worth far more than all I own. Sung in English and in Chinese.",
       "zh": "万有之中，祢最好。有中文和英文演唱。"
-    },
-    "new": true
+    }
   },
   "Great-I-Am-Song": {
     "order": 16,
@@ -176,6 +173,41 @@
     "about": {
       "en": "Life and light and joy and strength: He is. Sung in English and in Chinese.",
       "zh": "生命、亮光和力量，祂都是。有中文和英文演唱。"
+    }
+  },
+  "Christ-Treasure-Hymn": {
+    "order": 17,
+    "title": {
+      "en": "Hymn: Christ, our treasure",
+      "zh": "圣诗：基督是至宝"
+    },
+    "about": {
+      "en": "Set to an old hymn tune, with piano and organ. Sung in English and in Chinese.",
+      "zh": "配上古老的圣诗曲调，钢琴和管风琴伴奏。有中文和英文演唱。"
+    },
+    "new": true
+  },
+  "Great-I-Am-Hymn": {
+    "order": 18,
+    "title": {
+      "en": "Hymn: The great I Am",
+      "zh": "圣诗：伟大永远的“我是”"
+    },
+    "about": {
+      "en": "Set to an old hymn tune, with piano and organ. Sung in English and in Chinese.",
+      "zh": "配上古老的圣诗曲调，钢琴和管风琴伴奏。有中文和英文演唱。"
+    },
+    "new": true
+  },
+  "Triune-Picture-Hymn": {
+    "order": 19,
+    "title": {
+      "en": "Hymn: The picture of the Triune God",
+      "zh": "圣诗：三一神的图画"
+    },
+    "about": {
+      "en": "Set to an old hymn tune, with piano and organ. Sung in English and in Chinese.",
+      "zh": "配上古老的圣诗曲调，钢琴和管风琴伴奏。有中文和英文演唱。"
     },
     "new": true
   }
