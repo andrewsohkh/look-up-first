@@ -95,13 +95,16 @@ footer p+p{margin-top:12px}
  <p data-t="about"></p>
  <p data-t="disc"></p>
  <p data-t="share_ok"></p>
- <p data-t="verses"></p></div>
+ <p data-t="verses"></p>
+ <p id="counted" data-t="counted" hidden></p></div>
 </div></footer>
 <script>
 {
 const items=/*ITEMS*/[];
 const preview=/*PREVIEW*/false;
 const stamp='/*STAMP*/';
+// Visitor counter: the GoatCounter account name. Empty means no counting. about/count.js is GoatCounter's own script (ISC licence).
+const counter='';
 const T={
 en:{name:'Look up first',intro:'A personal sharing. Watch, download, and pass on whatever helps you.',
  why:'I share these to bring the gospel of Jesus Christ to anyone who is seeking.',
@@ -114,6 +117,7 @@ en:{name:'Look up first',intro:'A personal sharing. Watch, download, and pass on
  about:'I was born and grew up in Singapore.',
  share_ok:'You are welcome to watch, download and pass these on freely. Please keep them unchanged, and do not sell them.',
  disc:'Everything here is my own personal sharing. This is not a church website. It is not connected with, authorised by or endorsed by any church or organisation, and it does not speak for them. Any mistake here is mine alone.',
+ counted:'This site counts visits and downloads with GoatCounter. It uses no cookies and does not identify you.',
  verses:'Bible verses: Recovery Version, © Living Stream Ministry, Anaheim, California.'},
 zh:{name:'先仰望',intro:'个人分享。欢迎观看、下载，也欢迎转发给需要的人。',
  why:'我分享这些，是为了把\n耶稣基督的福音带给每一位寻求的人。',
@@ -126,6 +130,7 @@ zh:{name:'先仰望',intro:'个人分享。欢迎观看、下载，也欢迎转�
  about:'我在新加坡出生，也在新加坡长大。',
  share_ok:'欢迎自由观看、下载和转发。请保持内容不变，也请不要出售。',
  disc:'本网站的内容纯属我个人的分享。这不是任何召会的网站，与任何召会或机构没有关联，未经其授权或认可，也不代表其立场。内容若有错误，由我个人负责。',
+ counted:'本网站用 GoatCounter 统计浏览和下载次数，不使用 cookie，也不会识别你的身份。',
  verses:'经文引自圣经恢复本（台湾福音书房）。'}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -158,6 +163,7 @@ function item(it){
  <p id="note" role="status"></p></div></article>
  <nav class="row nav">${prev?`<a class="btn" href="#${prev.id}">${t.back}</a>`:'<span></span>'}<a class="btn" href="#home">${icon}${t.home}</a>${next?`<a class="btn" href="#${next.id}">${t.next}</a>`:'<span></span>'}</nav>`;
  document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{pick=b.dataset.pick;item(it);$(`[data-pick=${pick}]`).focus({preventScroll:true})});
+ $('#dl').addEventListener('click',()=>count({event:true,path:'download/'+it.id+(l==='both'?'':'-'+l),title:'Download: '+it.title.en+({en:' (English)',zh:' (Chinese)'}[l]||'')}));
  if(preview)$('#dl').onclick=async e=>{
   if(!saver)return;
   e.preventDefault();$('#note').textContent=t.saving;
@@ -167,6 +173,10 @@ function item(it){
   try{if(navigator.share)await navigator.share({title:it.title[lang],url});else{await navigator.clipboard.writeText(url);$('#note').textContent=t.copied}}
   catch(e){if(e.name!=='AbortError')$('#note').textContent=t.copy+' '+url}};
 }
+const count=v=>{try{self.goatcounter?.count?.(v)}catch{}};
+const seen=()=>{
+ const it=items.find(i=>i.id===location.hash.slice(1));
+ count({path:it?'/'+it.id:'/',title:it?it.title.en:'Front page'})};
 function show(){
  document.documentElement.lang=lang==='zh'?'zh-Hans':'en';
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[lang][e.dataset.t]);
@@ -177,7 +187,7 @@ function show(){
  it?item(it):home();
 }
 $('#lang').onclick=()=>{lang=lang==='en'?'zh':'en';pick=null;try{localStorage.setItem('lang',lang)}catch{}show()};
-addEventListener('hashchange',()=>{pick=null;show();scrollTo(0,0)});
+addEventListener('hashchange',()=>{pick=null;show();scrollTo(0,0);seen()});
 // A phone can keep an old copy of the page open for days: look for a newer one whenever the page comes back into view.
 let asked=0;
 const refresh=async()=>{
@@ -194,6 +204,12 @@ $('#dots').innerHTML=Array.from({length:90},()=>`<circle cx="${(rnd()*1200).toFi
 let x=0,d='M0 560';while(x<1200){const w=28+rnd()*34,h=400+rnd()*75;d+=`V${h.toFixed()}h${w.toFixed()}`;x+=w}
 $('#city').setAttribute('d',d+'V560z');
 show();
+if(counter&&!preview){
+ $('#counted').hidden=false;
+ self.goatcounter={no_onload:true};
+ const s=document.createElement('script');
+ s.dataset.goatcounter='https://'+counter+'.goatcounter.com/count';
+ s.src='about/count.js';s.onload=seen;document.head.append(s)}
 }
 </script>
 </body>
