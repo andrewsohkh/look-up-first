@@ -19,7 +19,7 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--star);outline-offset:3px}
 .in{max-width:1120px;margin:auto;padding-inline:20px}
 header{position:relative;overflow:hidden}
-.top{display:flex;justify-content:flex-end;padding-top:16px;position:relative;z-index:1}
+.top{display:flex;justify-content:flex-end;gap:10px;padding-top:16px;position:relative;z-index:1}
 button,.btn{font:600 16px/1.3 inherit;font-family:inherit;min-height:46px;padding:10px 20px;border-radius:23px;border:1.5px solid var(--soft);background:none;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .main{background:var(--star);border-color:var(--star);color:#0a1e3c}
 [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#0a1e3c}
@@ -46,6 +46,7 @@ h2{font-size:30px}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .home{position:sticky;top:12px;z-index:2;background:var(--ink);border-color:var(--ink);color:#0a1e3c}.btn svg{flex:none;margin-right:8px}
 .nav{justify-content:space-between;border-top:1px solid #2c4a76;padding-top:22px;margin-top:40px}
+#channel{padding-bottom:56px}#channel p{color:var(--soft);margin:8px 0 18px;max-width:36em}
 footer{background:var(--hill);padding-block:36px 48px}
 footer h2{font-size:23px;margin-bottom:10px}
 footer p{max-width:46em;color:#dbe4f1}
@@ -66,7 +67,7 @@ footer p+p{margin-top:12px}
 </head>
 <body>
 <header id="hero">
- <div class="in top"><button id="lang" type="button">中文</button></div>
+ <div class="in top"><a class="btn follow" href="https://whatsapp.com/channel/0029VbEwu0dKLaHr7Q1d0N2p" target="_blank" rel="noopener" data-t="follow"></a><button id="lang" type="button">中文</button></div>
  <svg class="sky" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <g id="dots" fill="#bccadf"></g>
   <circle cx="600" cy="118" r="86" fill="#d9a566" opacity=".09"/><circle cx="600" cy="118" r="54" fill="#d9a566" opacity=".16"/>
@@ -89,6 +90,8 @@ footer p+p{margin-top:12px}
  <div class="qr"><img src="about/whatsapp-qr.svg" alt="WhatsApp QR code, +65 9672 9144"><span data-t="scan"></span></div>
 </div></section>
 <main class="in" id="main"></main>
+<section class="in" id="channel"><h2 data-t="followTitle"></h2><p data-t="followText"></p>
+ <a class="btn follow" href="https://whatsapp.com/channel/0029VbEwu0dKLaHr7Q1d0N2p" target="_blank" rel="noopener" data-t="followBtn"></a></section>
 <footer><div class="in who">
  <img src="about/andrew.jpg" alt="Andrew Soh">
  <div><h2 data-t="discTitle"></h2>
@@ -113,6 +116,7 @@ en:{name:'Look up first',intro:'A personal sharing. Watch, download, and pass on
  saving:'Preparing…',failed:'The download did not start. Please try again.',
  meetTitle:'Would you like to know Jesus?',meet:'If you want to believe in Jesus and receive Him, or simply want to find out more, send me a message on WhatsApp. I would also be glad to meet you at the meeting hall.',
  wa:'WhatsApp me: +65 9672 9144',scan:'Or scan to message me',hello:'Hello Andrew, I saw your website and would like to know more about Jesus.',
+ follow:'Follow',followTitle:'Hear about each new clip and song',followText:'Follow my WhatsApp Channel, and each new one I post will appear in your Updates tab. Other followers cannot see you.',followBtn:'Follow on WhatsApp',
  by:'Shared by Andrew Soh',born:'Born and raised in Singapore',discTitle:'A personal sharing by Andrew Soh',
  about:'I was born and grew up in Singapore.',
  share_ok:'You are welcome to watch, download and pass these on freely. Please keep them unchanged, and do not sell them.',
@@ -126,6 +130,7 @@ zh:{name:'先仰望',intro:'个人分享。欢迎观看、下载，也欢迎转�
  saving:'准备中…',failed:'下载没有开始，请再试一次。',
  meetTitle:'你想认识主耶稣吗？',meet:'你若愿意相信并接受耶稣，或者想多了解一些，欢迎用 WhatsApp 发信息给我。我也很乐意在会所与你见面。',
  wa:'WhatsApp 联系我：+65 9672 9144',scan:'也可以扫码联系我',hello:'Andrew 你好，我看了你的网站，想多认识主耶稣。',
+ follow:'关注',followTitle:'关注最新内容',followText:'关注我的 WhatsApp 频道，每次发布新内容，都会出现在你的“更新”页面。其他关注者看不到你。',followBtn:'在 WhatsApp 关注',
  by:'分享者：Andrew Soh',born:'新加坡出生，新加坡长大',discTitle:'Andrew Soh 的个人分享',
  about:'我在新加坡出生，也在新加坡长大。',
  share_ok:'欢迎自由观看、下载和转发。请保持内容不变，也请不要出售。',
@@ -186,6 +191,7 @@ function show(){
  $('#meet').hidden=$('.hero').hidden=!!it;$('.sky').style.display=it?'none':'';
  it?item(it):home();
 }
+document.querySelectorAll('.follow').forEach(a=>a.addEventListener('click',()=>count({event:true,path:'follow',title:'Follow on WhatsApp'})));
 $('#lang').onclick=()=>{lang=lang==='en'?'zh':'en';pick=null;try{localStorage.setItem('lang',lang)}catch{}show()};
 addEventListener('hashchange',()=>{pick=null;show();scrollTo(0,0);seen()});
 // A phone can keep an old copy of the page open for days: look for a newer one whenever the page comes back into view.
