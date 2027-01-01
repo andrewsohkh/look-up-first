@@ -39,7 +39,10 @@ button,.btn{font:600 16px/1.3 inherit;font-family:inherit;min-height:46px;paddin
 .sky{position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);width:max(100%,1200px);height:100%}
 main{padding-block:44px 64px}
 h2{font-size:30px}
-.group{margin-bottom:48px}
+#jump{position:sticky;top:0;z-index:3;background:var(--hill);padding-block:10px}
+#jump .in{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.group{margin-bottom:56px;scroll-margin-top:88px}
+.same{font-size:20px;margin-top:30px}.same+.row{margin-top:12px}
 .group h2{margin-bottom:18px}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,245px),1fr));gap:28px 22px}
 .card{text-decoration:none;display:block}
@@ -71,7 +74,7 @@ footer p+p{margin-top:12px}
 .meet .btn{margin-top:20px}
 .qr{flex:none;width:168px;text-align:center;font-size:15px;color:#dbe4f1}
 .qr img{width:100%;border-radius:10px;display:block;margin-bottom:8px}
-@media(max-width:700px){.nav .btn{padding-inline:15px}.meet{flex-direction:column;align-items:flex-start}.qr{width:150px}.who{grid-template-columns:minmax(0,1fr);gap:20px}.who img{width:140px}.item{grid-template-columns:minmax(0,1fr)}.item .media{max-width:330px;width:100%;margin:auto}.hero{padding-block:250px 245px}
+@media(max-width:700px){#jump .in{padding-inline:12px}#jump .btn{font-size:15px;padding-inline:13px}.nav .btn{padding-inline:15px}.meet{flex-direction:column;align-items:flex-start}.qr{width:150px}.who{grid-template-columns:minmax(0,1fr);gap:20px}.who img{width:140px}.item{grid-template-columns:minmax(0,1fr)}.item .media{max-width:330px;width:100%;margin:auto}.hero{padding-block:250px 245px}
 .list{gap:26px 14px;grid-template-columns:repeat(2,minmax(0,1fr))}.card h3{font-size:20px}.card p{font-size:15px}}
 </style>
 </head>
@@ -93,6 +96,7 @@ footer p+p{margin-top:12px}
   <div class="by"><img src="about/andrew.jpg" alt=""><span><span data-t="by"></span><small data-t="born"></small></span></div>
  </div>
 </header>
+<nav id="jump"><div class="in"></div></nav>
 <section id="meet"><div class="in meet">
  <div><h2 data-t="meetTitle"></h2>
  <p data-t="meet"></p>
@@ -121,7 +125,7 @@ const counter='andrewgospel';
 const T={
 en:{name:'Look up first',intro:'A personal sharing. Watch, download, and pass on whatever helps you.',
  why:'I share these to bring the gospel of Jesus Christ to anyone who is seeking.',
- fresh:'New',videos:'Videos',audio:'Audio',reading:'Reading',pictures:'Pictures',
+ fresh:'New',clips:'Compass clips',songs:'Modern songs',hymns:'Hymns',same:'From the same message',one:{clips:'Compass clip',songs:'Modern song',hymns:'Hymn'},videos:'Videos',audio:'Audio',reading:'Reading',pictures:'Pictures',
  download:'Download',open:'Open',share:'Share link',copied:'Link copied',copy:'Copy this link:',back:'Back',next:'Next',home:'Home',en:'English',zh:'中文',
  saving:'Preparing…',failed:'The download did not start. Please try again.',
  meetTitle:'Would you like to know Jesus?',meet:'If you want to believe in Jesus and receive Him, or simply want to find out more, send me a message on WhatsApp. I would also be glad to meet you at the meeting hall.',
@@ -135,7 +139,7 @@ en:{name:'Look up first',intro:'A personal sharing. Watch, download, and pass on
  verses:'Bible verses: Recovery Version, © Living Stream Ministry, Anaheim, California.'},
 zh:{name:'先仰望',intro:'个人分享。欢迎观看、下载，也欢迎转发给需要的人。',
  why:'我分享这些，是为了把\n耶稣基督的福音带给每一位寻求的人。',
- fresh:'最新',videos:'视频',audio:'音频',reading:'阅读',pictures:'图片',
+ fresh:'最新',clips:'罗盘短片',songs:'现代诗歌',hymns:'传统圣诗',same:'同一篇信息',one:{clips:'罗盘短片',songs:'现代诗歌',hymns:'传统圣诗'},videos:'视频',audio:'音频',reading:'阅读',pictures:'图片',
  download:'下载',open:'打开',share:'分享链接',copied:'链接已复制',copy:'请复制此链接：',back:'上一个',next:'下一个',home:'回到主页',en:'English',zh:'中文',
  saving:'准备中…',failed:'下载没有开始，请再试一次。',
  meetTitle:'你想认识主耶稣吗？',meet:'你若愿意相信并接受耶稣，或者想多了解一些，欢迎用 WhatsApp 发信息给我。我也很乐意在会所与你见面。',
@@ -157,11 +161,15 @@ const fileFor=(it,l)=>it.files[l]||it.files.both||Object.values(it.files)[0];
 const mb=n=>n<1e6?Math.max(1,Math.round(n/1e3))+' KB':(n/1e6).toFixed(1)+' MB';
 const pic=(it,f)=>f.poster?`<img src="${f.poster}" alt="" loading="lazy">`:it.kind==='pictures'?`<img src="${f.url}" alt="" loading="lazy">`:esc(T[lang][it.kind]);
 
+const sections=['clips','songs','hymns','audio','reading','pictures'].filter(k=>items.some(i=>i.section===k));
+const bare=i=>i.title[lang].replace(/^(Song|Hymn): |^(诗歌|圣诗)：/,'');
+const go=k=>document.getElementById(k)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 function home(){
- $('#main').innerHTML=['fresh','videos','audio','reading','pictures'].map(k=>{
-  const g=items.filter(i=>(i.fresh?'fresh':i.kind)===k);
-  return g.length?`<section class="group"><h2>${T[lang][k]}</h2><div class="list">${g.map(i=>
-   `<a class="card" href="#${i.id}"><div class="pic">${pic(i,fileFor(i,lang))}</div><h3>${esc(i.title[lang])}</h3><p>${esc(i.about[lang])}</p></a>`).join('')}</div></section>`:''}).join('');
+ const group=(k,g,name)=>g.length?`<section class="group" id="${k}"><h2>${T[lang][k]}</h2><div class="list">${g.map(i=>
+   `<a class="card" href="#${i.id}"><div class="pic">${pic(i,fileFor(i,lang))}</div><h3>${esc(name(i))}</h3><p>${esc(i.about[lang])}</p></a>`).join('')}</div></section>`:'';
+ $('#main').innerHTML=group('fresh',items.filter(i=>i.fresh),i=>i.title[lang])+sections.map(k=>group(k,items.filter(i=>i.section===k),bare)).join('');
+ $('#jump .in').innerHTML=sections.map(k=>`<a class="btn" href="#${k}">${T[lang][k]}</a>`).join('');
+ document.querySelectorAll('#jump a').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.hash.slice(1))});
 }
 const icon='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 2.5 11.2l1.3 1.5L5 11.700V21h5.500v-6h3v6H19v-9.300l1.200 1 1.300-1.500z"/></svg>';
 function item(it){
@@ -170,11 +178,12 @@ function item(it){
   audio:`<audio controls preload="metadata" src="${f.url}"></audio>`,
   pictures:`<img src="${f.url}" alt="${esc(it.title[lang])}">`,reading:''}[it.kind];
  const both=['en','zh'].filter(x=>it.files[x]);
- const prev=items[n-1],next=items[n+1];
+ const prev=items[n-1],next=items[n+1],kin=items.filter(i=>i!==it&&i.set===it.set&&t.one[i.section]);
  $('#main').innerHTML=`<a class="btn home" href="#home">${icon}${t.home}</a>
  <article class="item">${media?`<div class="media">${media}</div>`:''}<div><h1>${esc(it.title[lang])}</h1><p>${esc(it.about[lang])}</p>
  ${both.length>1?`<div class="row">${both.map(x=>`<button type="button" data-pick="${x}" aria-pressed="${x===l}">${t[x]}</button>`).join('')}</div>`:''}
  <div class="row"><a class="btn main" id="dl" href="${f.url}" download="${esc(f.name)}">${t.download} (${mb(f.size)})</a>${it.kind==='reading'?`<a class="btn" href="${f.url}" target="_blank" rel="noopener">${t.open}</a>`:''}${preview?'':`<button type="button" id="share">${t.share}</button>`}</div>
+ ${kin.length?`<h2 class="same">${t.same}</h2><div class="row kin">${kin.map(i=>`<a class="btn" href="#${i.id}">${t.one[i.section]}</a>`).join('')}</div>`:''}
  <p id="note" role="status"></p></div></article>
  <nav class="row nav">${prev?`<a class="btn" href="#${prev.id}">${t.back}</a>`:'<span></span>'}<a class="btn" href="#home">${icon}${t.home}</a>${next?`<a class="btn" href="#${next.id}">${t.next}</a>`:'<span></span>'}</nav>`;
  document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{pick=b.dataset.pick;item(it);$(`[data-pick=${pick}]`).focus({preventScroll:true})});
@@ -198,12 +207,12 @@ function show(){
  $('#lang').textContent=lang==='en'?'中文':'English';
  const it=items.find(i=>i.id===location.hash.slice(1));
  $('#wa').href='https://wa.me/6596729144?text='+encodeURIComponent(T[lang].hello);
- $('#meet').hidden=$('.hero').hidden=!!it;$('.sky').style.display=it?'none':'';
+ $('#jump').hidden=$('#meet').hidden=$('.hero').hidden=!!it;$('.sky').style.display=it?'none':'';
  it?item(it):home();
 }
 document.querySelectorAll('.follow').forEach(a=>a.addEventListener('click',()=>count({event:true,path:'follow',title:'Follow on WhatsApp'})));
 $('#lang').onclick=()=>{lang=lang==='en'?'zh':'en';pick=null;try{localStorage.setItem('lang',lang)}catch{}show()};
-addEventListener('hashchange',()=>{pick=null;show();scrollTo(0,0);seen()});
+addEventListener('hashchange',()=>{pick=null;show();const k=location.hash.slice(1);sections.includes(k)?go(k):scrollTo(0,0);seen()});
 // A phone can keep an old copy of the page open for days: look for a newer one whenever the page comes back into view.
 let asked=0;
 const refresh=async()=>{
@@ -220,6 +229,7 @@ $('#dots').innerHTML=Array.from({length:90},()=>`<circle cx="${(rnd()*1200).toFi
 let x=0,d='M0 560';while(x<1200){const w=28+rnd()*34,h=400+rnd()*75;d+=`V${h.toFixed()}h${w.toFixed()}`;x+=w}
 $('#city').setAttribute('d',d+'V560z');
 show();
+if(sections.includes(location.hash.slice(1)))go(location.hash.slice(1));
 if(counter&&!preview){
  $('#counted').hidden=false;
  self.goatcounter={no_onload:true};
