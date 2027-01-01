@@ -59,6 +59,7 @@ h2{font-size:30px}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .home{position:sticky;top:12px;z-index:2;background:var(--ink);border-color:var(--ink);color:#0a1e3c}.btn svg{flex:none;margin-right:8px}
 .nav{justify-content:space-between;border-top:1px solid #2c4a76;padding-top:22px;margin-top:40px}
+#how{padding-top:44px}#how p{max-width:36em;margin-top:12px;color:#dbe4f1}#how strong{color:var(--ink)}#how .sign{font-family:"Playfair Display",serif;font-size:20px;color:var(--star)}
 #channel{padding-bottom:56px}#channel p{color:var(--soft);margin:8px 0 18px;max-width:36em}
 footer{background:var(--hill);padding-block:36px 48px}
 footer h2{font-size:23px;margin-bottom:10px}
@@ -103,6 +104,11 @@ footer p+p{margin-top:12px}
  <a class="btn main" id="wa" target="_blank" rel="noopener" data-t="wa"></a></div>
  <div class="qr"><img src="about/whatsapp-qr.svg" alt="WhatsApp QR code, +65 9672 9144"><span data-t="scan"></span></div>
 </div></section>
+<section class="in" id="how"><h2 data-t="how"></h2>
+ <p><strong data-t="how1b"></strong><span data-t="how1"></span></p>
+ <p><strong data-t="how2b"></strong><span data-t="how2"></span></p>
+ <p data-t="how3"></p>
+ <p class="sign">Andrew</p></section>
 <main class="in" id="main"></main>
 <section class="in" id="channel"><h2 data-t="followTitle"></h2><p data-t="followText"></p>
  <a class="btn follow" href="https://whatsapp.com/channel/0029VbEwu0dKLaHr7Q1d0N2p" target="_blank" rel="noopener" data-t="followBtn"></a></section>
@@ -130,6 +136,9 @@ en:{name:'Look up first',intro:'A personal sharing. Watch, download, and pass on
  saving:'Preparing…',failed:'The download did not start. Please try again.',
  meetTitle:'Would you like to know Jesus?',meet:'If you want to believe in Jesus and receive Him, or simply want to find out more, send me a message on WhatsApp. I would also be glad to meet you at the meeting hall.',
  wa:'WhatsApp me: +65 9672 9144',scan:'Or scan to message me',hello:'Hello Andrew, I saw your website and would like to know more about Jesus.',
+ how:'How to use this page',how1b:'Watch a compass clip',how1:' to know God and Christ more. Find a quiet place, listen to each verse, and turn it into a short prayer.',
+ how2b:'Then listen to the song or hymn',how2:' from the same message. Sing along, and open your heart to the Lord.',
+ how3:'This is my own experience: the clips help me to know God and Christ more, and when I listen to the songs, I sense the infilling of the Holy Spirit. I hope you will enjoy Him too.',
  follow:'Follow',followTitle:'Hear about each new clip and song',followText:'Follow my WhatsApp Channel, and each new one I post will appear in your Updates tab. Other followers cannot see you.',followBtn:'Follow on WhatsApp',
  by:'Shared by Andrew Soh',born:'Born and raised in Singapore',discTitle:'A personal sharing by Andrew Soh',
  about:'I was born and grew up in Singapore.',
@@ -144,6 +153,9 @@ zh:{name:'先仰望',intro:'个人分享。欢迎观看、下载，也欢迎转�
  saving:'准备中…',failed:'下载没有开始，请再试一次。',
  meetTitle:'你想认识主耶稣吗？',meet:'你若愿意相信并接受耶稣，或者想多了解一些，欢迎用 WhatsApp 发信息给我。我也很乐意在会所与你见面。',
  wa:'WhatsApp 联系我：+65 9672 9144',scan:'也可以扫码联系我',hello:'Andrew 你好，我看了你的网站，想多认识主耶稣。',
+ how:'怎样使用这里的内容',how1b:'先看罗盘短片',how1:'，更多认识神、认识基督。找一个安静的地方，聆听每一节经文，再化为简短的祷告。',
+ how2b:'再听同一篇信息的诗歌或圣诗',how2:'。跟着唱，向主敞开你的心。',
+ how3:'这是我真实的经历：短片帮助我更认识神和基督；听诗歌的时候，我感受到圣灵的充满。愿你也一同享受祂。',
  follow:'关注',followTitle:'关注最新内容',followText:'关注我的 WhatsApp 频道，每次发布新内容，都会出现在你的“更新”页面。其他关注者看不到你。',followBtn:'在 WhatsApp 关注',
  by:'分享者：Andrew Soh',born:'新加坡出生，新加坡长大',discTitle:'Andrew Soh 的个人分享',
  about:'我在新加坡出生，也在新加坡长大。',
@@ -207,7 +219,7 @@ function show(){
  $('#lang').textContent=lang==='en'?'中文':'English';
  const it=items.find(i=>i.id===location.hash.slice(1));
  $('#wa').href='https://wa.me/6596729144?text='+encodeURIComponent(T[lang].hello);
- $('#jump').hidden=$('#meet').hidden=$('.hero').hidden=!!it;$('.sky').style.display=it?'none':'';
+ $('#how').hidden=$('#jump').hidden=$('#meet').hidden=$('.hero').hidden=!!it;$('.sky').style.display=it?'none':'';
  it?item(it):home();
 }
 document.querySelectorAll('.follow').forEach(a=>a.addEventListener('click',()=>count({event:true,path:'follow',title:'Follow on WhatsApp'})));
