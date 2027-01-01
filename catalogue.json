@@ -250,8 +250,7 @@
     "about": {
       "en": "Disciples, believers, saints and Christians: four names, one life, living Christ.",
       "zh": "门徒、信徒、圣徒、基督徒：四重身分，一个生命，活着就是基督。"
-    },
-    "new": true
+    }
   },
   "Who-We-Are-Song": {
     "order": 16.7,
@@ -262,8 +261,7 @@
     "about": {
       "en": "Disciple, believer, saint and Christian. Sung in English and in Chinese.",
       "zh": "门徒、信徒、圣徒、基督徒。有中文和英文演唱。"
-    },
-    "new": true
+    }
   },
   "Who-We-Are-Hymn": {
     "order": 21,
@@ -274,6 +272,41 @@
     "about": {
       "en": "Set to an old hymn tune, with traditional Chinese instruments. Sung in English and in Chinese.",
       "zh": "配上古老的圣诗曲调，华乐伴奏。有中文和英文演唱。"
+    }
+  },
+  "Back-to-Beersheba": {
+    "order": 9.8,
+    "title": {
+      "en": "Back to Beersheba",
+      "zh": "回到别是巴"
+    },
+    "about": {
+      "en": "Grace is God Himself. Turn from the self to the spirit, and come back to the well of the oath.",
+      "zh": "恩典就是神自己。从己转到灵里，回到盟誓的井旁。"
+    },
+    "new": true
+  },
+  "Back-to-Beersheba-Song": {
+    "order": 16.8,
+    "title": {
+      "en": "Song: Back to Beersheba",
+      "zh": "诗歌：回到别是巴"
+    },
+    "about": {
+      "en": "By the well of promise, living by grace. Sung in English and in Chinese.",
+      "zh": "在盟誓的井旁，凭恩典活着。有中文和英文演唱。"
+    },
+    "new": true
+  },
+  "Back-to-Beersheba-Hymn": {
+    "order": 22,
+    "title": {
+      "en": "Hymn: Back to Beersheba",
+      "zh": "圣诗：回到别是巴"
+    },
+    "about": {
+      "en": "Set to an old hymn tune, with piano and organ. Sung in English and in Chinese.",
+      "zh": "配上古老的圣诗曲调，钢琴和管风琴伴奏。有中文和英文演唱。"
     },
     "new": true
   }
